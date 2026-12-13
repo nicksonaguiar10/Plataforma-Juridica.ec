@@ -13,6 +13,10 @@ export default {
           DEFAULT: 'var(--color-secondary)',
           soft: 'var(--color-secondary-soft)',
         },
+        accent: {
+          DEFAULT: 'var(--color-accent)',
+          soft: 'var(--color-accent-soft)',
+        },
         surface: 'var(--color-surface)',
         background: 'var(--color-bg)',
         border: 'var(--color-border)',

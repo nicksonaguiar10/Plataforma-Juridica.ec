@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { BookMarked, Menu, Scale, ShieldCheck, X } from 'lucide-react';
+import { LawyerFoxChatbot } from '../components/ui/LawyerFoxChatbot';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_ITEMS = [
@@ -17,8 +18,8 @@ export function MainLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-ink">
-      {/* Barra superior institucional */}
-      <div className="border-b border-slate-200 bg-primary text-white">
+      {/* Barra superior institucional vibrante */}
+      <div className="bg-gradient-to-r from-indigo-950 via-indigo-800 to-teal-700 text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5 text-xs">
           <span>República del Ecuador · Acceso ciudadano libre y gratuito</span>
           <span className="hidden sm:inline">Dominio público informativo · Sin cobros ocultos</span>
@@ -26,7 +27,7 @@ export function MainLayout() {
       </div>
 
       {/* Header principal */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-surface">
+      <header className="sticky top-0 z-30 border-b border-indigo-100 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
           <Link to="/" className="flex items-center gap-2.5 text-primary">
             <Scale className="h-6 w-6 shrink-0" aria-hidden="true" />
@@ -135,8 +136,11 @@ export function MainLayout() {
             </span>
           </div>
           <div className="flex flex-wrap gap-4 text-xs">
+            <Link to="/privacidad" className="underline hover:text-primary">
+              Privacidad y LOPDP
+            </Link>
             <Link to="/transparencia" className="underline hover:text-primary">
-              Aviso de Transparencia y LOPDP
+              Transparencia
             </Link>
             <Link to="/ramas" className="underline hover:text-primary">
               15 Ramas del Derecho
@@ -147,6 +151,8 @@ export function MainLayout() {
           </div>
         </div>
       </footer>
+
+      <LawyerFoxChatbot />
     </div>
   );
 }

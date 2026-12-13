@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FileText, Loader2, Search } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileText, Loader2, Search, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
+import { ConsultorioHeroIllustration } from '../../components/ui/LegalIllustrations';
 import { TransparencyNotice } from '../../components/ui/TransparencyNotice';
 import { ApiError, legalApi } from '../../services/api';
 import type { ConsultationAnalysis, LegalBranch } from '../../types/legal';
@@ -58,18 +59,24 @@ export function ConsultorioPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-lg border border-slate-200 bg-surface p-6 shadow-sm">
-        <div className="max-w-3xl">
-          <span className="inline-block rounded bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary">
-            Consulta Ciudadana Gratuita · Ecuador
-          </span>
-          <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">
-            Describe tu duda jurídica en lenguaje cotidiano
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
-            Identificamos la rama del derecho involucrada, la jerarquía normativa aplicable (desde la
-            Constitución hasta ordenanzas locales) y los artículos pertinentes en palabras claras.
-          </p>
+      <section className="animate-fade-up rounded-2xl border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/50 to-orange-50/40 p-6 shadow-md sm:p-8">
+        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-teal-50 to-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-900 ring-1 ring-indigo-200">
+              <Sparkles className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+              Consulta Ciudadana Gratuita · Ecuador
+            </span>
+            <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">
+              Describe tu duda jurídica en lenguaje cotidiano
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+              Identificamos la rama del derecho involucrada, la jerarquía normativa aplicable (desde la
+              Constitución hasta ordenanzas locales) y los artículos pertinentes en palabras claras.
+            </p>
+          </div>
+          <div className="animate-drift hidden shrink-0 md:block">
+            <ConsultorioHeroIllustration />
+          </div>
         </div>
 
         <form onSubmit={handleAnalyze} className="mt-6 space-y-4" noValidate>
@@ -114,7 +121,7 @@ export function ConsultorioPage() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -154,7 +161,7 @@ export function ConsultorioPage() {
                   setQuestion(ex);
                   setErrorMsg(null);
                 }}
-                className="rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-left text-xs text-slate-700 hover:border-primary hover:bg-primary-soft hover:text-primary"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary-soft hover:text-primary hover:shadow-sm"
               >
                 {ex}
               </button>
@@ -167,7 +174,7 @@ export function ConsultorioPage() {
 
       {/* Resultado del análisis */}
       {result && (
-        <section aria-live="polite" className="space-y-5">
+        <section aria-live="polite" className="animate-fade-up space-y-5">
           <div className="rounded-lg border border-slate-200 bg-surface p-6 shadow-sm">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded bg-primary px-2.5 py-1 text-xs font-semibold text-white">
@@ -213,7 +220,7 @@ export function ConsultorioPage() {
               </h3>
               <div className="mt-4 space-y-4">
                 {result.cited_articles.map((art) => (
-                  <article key={art.id} className="rounded-md border border-slate-200 p-4">
+                  <article key={art.id} className="card-interactive rounded-xl border border-indigo-100 bg-white p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-secondary">
                         {art.norm_short_code} · {art.article_number}

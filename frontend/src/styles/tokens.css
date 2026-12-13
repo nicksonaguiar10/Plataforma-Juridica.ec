@@ -1,11 +1,16 @@
 :root {
-  /* Colores institucionales (1 primario + 1 secundario + neutrales + semánticos) */
-  --color-primary: #1b365d;
-  --color-primary-hover: #132847;
-  --color-primary-soft: #eef3f9;
+  /* Paleta vibrante, cálida y con alto contraste */
+  --color-primary: #3730a3;
+  --color-primary-hover: #312e81;
+  --color-primary-soft: #eef2ff;
 
-  --color-secondary: #8c6239;
-  --color-secondary-soft: #faf5ef;
+  --color-secondary: #ea580c;
+  --color-secondary-soft: #fff7ed;
+
+  --color-accent: #0d9488;
+  --color-accent-soft: #f0fdfa;
+
+  --color-gold: #f59e0b;
 
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
@@ -17,11 +22,10 @@
   --color-success: #15803d;
   --color-warning: #b45309;
   --color-error: #b91c1c;
-  --color-info: #1d4ed8;
+  --color-info: #0284c7;
 
-  /* Espaciado, radios y sombras sobrias */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --shadow-subtle: 0 4px 20px -4px rgba(49, 46, 129, 0.1);
 }

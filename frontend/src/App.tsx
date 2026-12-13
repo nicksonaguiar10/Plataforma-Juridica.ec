@@ -21,6 +21,7 @@ export function App() {
             <Route path="/normativa" element={<NormsExplorerPage />} />
             <Route path="/casos-guia" element={<GuideCasesPage />} />
             <Route path="/transparencia" element={<TransparencyPage />} />
+            <Route path="/privacidad" element={<TransparencyPage />} />
             <Route path="/curaduria" element={<CuraduriaPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

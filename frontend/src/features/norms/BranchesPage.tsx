@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Layers, Scale } from 'lucide-react';
+import { HierarchyPyramidIllustration } from '../../components/ui/LegalIllustrations';
 import { legalApi } from '../../services/api';
 import type { LegalBranch, NormHierarchy } from '../../types/legal';
 
@@ -39,19 +40,30 @@ export function BranchesPage() {
       </header>
 
       {/* Jerarquía Normativa */}
-      <section className="rounded-lg border border-slate-200 bg-surface p-6">
-        <div className="flex items-center gap-2">
-          <Layers className="h-5 w-5 text-secondary" aria-hidden="true" />
-          <h2 className="text-xl font-bold text-slate-900">
-            Orden Jerárquico de las Normas en Ecuador
-          </h2>
+      <section className="animate-fade-up rounded-2xl border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/40 to-orange-50/40 p-6 shadow-md">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <div className="flex items-center gap-2">
+              <Layers className="h-5 w-5 text-secondary" aria-hidden="true" />
+              <h2 className="text-xl font-bold text-slate-900">
+                Orden Jerárquico de las Normas en Ecuador
+              </h2>
+            </div>
+            <p className="mt-1 text-xs text-ink-muted">
+              Haz clic en cualquier nivel para explorar las normas y artículos de esa jerarquía.
+            </p>
+          </div>
+          <div className="animate-drift hidden sm:block">
+            <HierarchyPyramidIllustration />
+          </div>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {hierarchies.map((h) => (
+          {hierarchies.map((h, idx) => (
             <Link
               key={h.id}
               to={`/normativa?hierarchy=${encodeURIComponent(h.id)}`}
-              className="group rounded-md border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:border-primary hover:bg-primary-soft/50"
+              style={{ animationDelay: `${idx * 45}ms` }}
+              className="animate-fade-up card-interactive group rounded-xl border border-indigo-100 bg-white p-4 hover:border-indigo-300"
             >
               <span className="text-xs font-bold uppercase tracking-wide text-secondary">
                 Nivel {h.level_order}
@@ -72,10 +84,11 @@ export function BranchesPage() {
           <h2 className="text-xl font-bold text-slate-900">Ramas del Derecho Incluidas</h2>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {branches.map((branch) => (
+          {branches.map((branch, idx) => (
             <div
               key={branch.id}
-              className="flex flex-col justify-between rounded-lg border border-slate-200 bg-surface p-5"
+              style={{ animationDelay: `${idx * 35}ms` }}
+              className="animate-fade-up card-interactive flex flex-col justify-between rounded-xl border border-slate-200 bg-surface p-5 hover:border-teal-300"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

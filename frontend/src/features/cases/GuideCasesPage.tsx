@@ -68,10 +68,11 @@ export function GuideCasesPage() {
         />
       ) : (
         <div className="grid gap-5 md:grid-cols-2">
-          {cases.map((c) => (
+          {cases.map((c, idx) => (
             <article
               key={c.id}
-              className="flex flex-col justify-between rounded-lg border border-slate-200 bg-surface p-5"
+              style={{ animationDelay: `${idx * 50}ms` }}
+              className="animate-fade-up card-interactive flex flex-col justify-between rounded-xl border border-indigo-100 bg-surface p-5 hover:border-orange-300"
             >
               <div>
                 <span className="inline-block rounded bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
